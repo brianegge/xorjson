@@ -1,6 +1,7 @@
 # Changes here will be overwritten by Copier
-_commit: 13e2395
+_commit: 852fd5a
 _src_path: gh:python-project-templates/base
+add_benchmarks: false
 add_c_abi: false
 add_docs: true
 add_extension: rust
