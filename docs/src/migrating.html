@@ -5,7 +5,7 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
-    <title>Migrating &#8212; xorjson v4.0.0</title>
+    <title>Migrating &#8212; xorjson v4.1.0</title>
     <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=03e43079" />
     <link rel="stylesheet" type="text/css" href="../../_static/fuma.css?v=ca04d621" />
     <link rel="stylesheet" type="text/css" href="../../_static/fuma-code.css?v=a950e949" />
@@ -17,7 +17,7 @@
     <link rel="stylesheet" type="text/css" href="../../_static/sphinx-design.min.css?v=6a604523" />
     <link rel="stylesheet" type="text/css" href="../../_static/fonts/fuma-fonts.css?v=c2892c73" />
     <link rel="stylesheet" type="text/css" href="../../_static/styles/custom.css?v=88c24c6a" />
-    <script src="../../_static/documentation_options.js?v=3304f9e4"></script>
+    <script src="../../_static/documentation_options.js?v=42d1b3bd"></script>
     <script src="../../_static/doctools.js?v=9bcbadda"></script>
     <script src="../../_static/sphinx_highlight.js?v=dc90522c"></script>
     <script src="../../_static/clipboard.min.js?v=a7894cd8"></script>
@@ -51,7 +51,7 @@
   <div class="fd-subnav-inner">
     <button type="button" class="fd-icon-button fd-sidebar-toggle" aria-controls="fd-sidebar" aria-expanded="false" aria-label="Toggle navigation" title="Toggle navigation">
       <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="fd-icon "><path d="M4 6h16"/><path d="M4 12h16"/><path d="M4 18h16"/></svg>
-    </button><a class="fd-brand" href="../../index.html"><span class="fd-brand-name">xorjson v4.0.0</span>
+    </button><a class="fd-brand" href="../../index.html"><span class="fd-brand-name">xorjson v4.1.0</span>
 </a>
     <nav class="fd-nav-links" aria-label="Site">
       <a class="fd-icon-button" href="https://tkp-forks.github.io/xorjson" target="_blank" rel="noopener" title="Home" aria-label="Home"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="fd-icon fd-icon-house"><path d="m3 10 9-7 9 7v10a1 1 0 0 1-1 1h-5v-7H9v7H4a1 1 0 0 1-1-1z"/></svg></a>
@@ -69,7 +69,7 @@
 
 <aside id="fd-sidebar" aria-label="Documentation">
   <div class="fd-sidebar-header">
-    <div class="fd-sidebar-brand-row"><a class="fd-brand" href="../../index.html"><span class="fd-brand-name">xorjson v4.0.0</span>
+    <div class="fd-sidebar-brand-row"><a class="fd-brand" href="../../index.html"><span class="fd-brand-name">xorjson v4.1.0</span>
 </a>
       <button type="button" class="fd-icon-button fd-sidebar-collapse" aria-label="Collapse sidebar" title="Collapse sidebar"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="fd-icon "><rect width="18" height="18" x="3" y="3" rx="2"/><path d="M9 3v18"/></svg></button>
     </div>
@@ -191,7 +191,8 @@ returns a <code class="docutils literal notranslate"><span class="pre">str</span
 <p><code class="docutils literal notranslate"><span class="pre">sort_keys</span></code> is replaced by <code class="docutils literal notranslate"><span class="pre">option=xorjson.OPT_SORT_KEYS</span></code>.</p>
 <p><code class="docutils literal notranslate"><span class="pre">indent</span></code> is replaced by <code class="docutils literal notranslate"><span class="pre">option=xorjson.OPT_INDENT_2</span></code> and other levels of
 indentation are not supported.</p>
-<p><code class="docutils literal notranslate"><span class="pre">ensure_ascii</span></code> is not supported, and UTF-8 characters cannot be escaped to ASCII.</p>
+<p><code class="docutils literal notranslate"><span class="pre">ensure_ascii=True</span></code> is replaced by <code class="docutils literal notranslate"><span class="pre">option=xorjson.OPT_ENSURE_ASCII</span></code>. Without
+it, strings are written as UTF-8, as with <code class="docutils literal notranslate"><span class="pre">ensure_ascii=False</span></code>.</p>
 </section>
 <section id="from-orjson-version-2">
 <h2>From orjson version 2<a class="headerlink" href="#from-orjson-version-2" title="Link to this heading">¶</a></h2>

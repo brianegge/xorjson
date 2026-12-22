@@ -118,6 +118,23 @@ b"[]"
 b"[]\n"
 ```
 
+### OPT_ENSURE_ASCII
+
+Escape every non-ASCII character in strings, and DEL (U+007F), as `\uXXXX`.
+Characters above U+FFFF are written as a UTF-16 surrogate pair. This is
+equivalent to `ensure_ascii=True` in the standard library, which is its
+default. The output decodes to the same strings.
+
+```python
+>>> import xorjson
+>>> xorjson.dumps({"你_好": "🍉"})
+b'{"\xe4\xbd\xa0_\xe5\xa5\xbd":"\xf0\x9f\x8d\x89"}'
+>>> xorjson.dumps({"你_好": "🍉"}, option=xorjson.OPT_ENSURE_ASCII)
+b'{"\\u4f60_\\u597d":"\\ud83c\\udf49"}'
+```
+
+The contents of a `Fragment` are written as they are, without escaping.
+
 ### OPT_INDENT_2
 
 Pretty-print output with an indent of two spaces. This is equivalent to

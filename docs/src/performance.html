@@ -5,7 +5,7 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
-    <title>Performance &#8212; xorjson v4.0.0</title>
+    <title>Performance &#8212; xorjson v4.1.0</title>
     <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=03e43079" />
     <link rel="stylesheet" type="text/css" href="../../_static/fuma.css?v=ca04d621" />
     <link rel="stylesheet" type="text/css" href="../../_static/fuma-code.css?v=a950e949" />
@@ -17,7 +17,7 @@
     <link rel="stylesheet" type="text/css" href="../../_static/sphinx-design.min.css?v=6a604523" />
     <link rel="stylesheet" type="text/css" href="../../_static/fonts/fuma-fonts.css?v=c2892c73" />
     <link rel="stylesheet" type="text/css" href="../../_static/styles/custom.css?v=88c24c6a" />
-    <script src="../../_static/documentation_options.js?v=3304f9e4"></script>
+    <script src="../../_static/documentation_options.js?v=42d1b3bd"></script>
     <script src="../../_static/doctools.js?v=9bcbadda"></script>
     <script src="../../_static/sphinx_highlight.js?v=dc90522c"></script>
     <script src="../../_static/clipboard.min.js?v=a7894cd8"></script>
@@ -51,7 +51,7 @@
   <div class="fd-subnav-inner">
     <button type="button" class="fd-icon-button fd-sidebar-toggle" aria-controls="fd-sidebar" aria-expanded="false" aria-label="Toggle navigation" title="Toggle navigation">
       <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="fd-icon "><path d="M4 6h16"/><path d="M4 12h16"/><path d="M4 18h16"/></svg>
-    </button><a class="fd-brand" href="../../index.html"><span class="fd-brand-name">xorjson v4.0.0</span>
+    </button><a class="fd-brand" href="../../index.html"><span class="fd-brand-name">xorjson v4.1.0</span>
 </a>
     <nav class="fd-nav-links" aria-label="Site">
       <a class="fd-icon-button" href="https://tkp-forks.github.io/xorjson" target="_blank" rel="noopener" title="Home" aria-label="Home"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="fd-icon fd-icon-house"><path d="m3 10 9-7 9 7v10a1 1 0 0 1-1 1h-5v-7H9v7H4a1 1 0 0 1-1-1z"/></svg></a>
@@ -69,7 +69,7 @@
 
 <aside id="fd-sidebar" aria-label="Documentation">
   <div class="fd-sidebar-header">
-    <div class="fd-sidebar-brand-row"><a class="fd-brand" href="../../index.html"><span class="fd-brand-name">xorjson v4.0.0</span>
+    <div class="fd-sidebar-brand-row"><a class="fd-brand" href="../../index.html"><span class="fd-brand-name">xorjson v4.1.0</span>
 </a>
       <button type="button" class="fd-icon-button fd-sidebar-collapse" aria-label="Collapse sidebar" title="Collapse sidebar"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="fd-icon "><rect width="18" height="18" x="3" y="3" rx="2"/><path d="M9 3v18"/></svg></button>
     </div>
@@ -173,8 +173,8 @@ that every library returns <code class="docutils literal notranslate"><span clas
 <p>The documentation build runs the benchmarks on a GitHub Actions Linux runner.
 The table compares each library with <code class="docutils literal notranslate"><span class="pre">json</span></code> on the same document. A ratio below 1
 means the library took less time than <code class="docutils literal notranslate"><span class="pre">json</span></code>.</p>
-<figure class="benched-ratio-chart"><figcaption>Contender / library=json (median). The vertical mark is 1×.</figcaption><dl><dt>benchmarks/test_json.py::test_dumps (fixture=canada.json, library=orjson)</dt><dd style="display:grid;grid-template-columns:minmax(0,1fr) minmax(4rem,10rem) 6ch;gap:.5em;align-items:center"><span style="overflow-wrap:anywhere">xorjson 4.0.0 761333797efb</span><svg aria-hidden="true" width="100%" height="14"><rect x="0%" y="3" height="8" width="5.1909%" fill="#4183ae"/><line x1="95%" x2="95%" y1="0" y2="14" stroke="currentColor"/></svg><span>0.0546×</span></dd><dt>benchmarks/test_json.py::test_dumps (fixture=canada.json, library=xorjson)</dt><dd style="display:grid;grid-template-columns:minmax(0,1fr) minmax(4rem,10rem) 6ch;gap:.5em;align-items:center"><span style="overflow-wrap:anywhere">xorjson 4.0.0 761333797efb</span><svg aria-hidden="true" width="100%" height="14"><rect x="0%" y="3" height="8" width="5.9998%" fill="#4183ae"/><line x1="95%" x2="95%" y1="0" y2="14" stroke="currentColor"/></svg><span>0.0632×</span></dd><dt>benchmarks/test_json.py::test_dumps (fixture=citm_catalog.json, library=orjson)</dt><dd style="display:grid;grid-template-columns:minmax(0,1fr) minmax(4rem,10rem) 6ch;gap:.5em;align-items:center"><span style="overflow-wrap:anywhere">xorjson 4.0.0 761333797efb</span><svg aria-hidden="true" width="100%" height="14"><rect x="0%" y="3" height="8" width="8.6684%" fill="#4183ae"/><line x1="95%" x2="95%" y1="0" y2="14" stroke="currentColor"/></svg><span>0.0912×</span></dd><dt>benchmarks/test_json.py::test_dumps (fixture=citm_catalog.json, library=xorjson)</dt><dd style="display:grid;grid-template-columns:minmax(0,1fr) minmax(4rem,10rem) 6ch;gap:.5em;align-items:center"><span style="overflow-wrap:anywhere">xorjson 4.0.0 761333797efb</span><svg aria-hidden="true" width="100%" height="14"><rect x="0%" y="3" height="8" width="9.8945%" fill="#4183ae"/><line x1="95%" x2="95%" y1="0" y2="14" stroke="currentColor"/></svg><span>0.104×</span></dd><dt>benchmarks/test_json.py::test_dumps (fixture=github.json, library=orjson)</dt><dd style="display:grid;grid-template-columns:minmax(0,1fr) minmax(4rem,10rem) 6ch;gap:.5em;align-items:center"><span style="overflow-wrap:anywhere">xorjson 4.0.0 761333797efb</span><svg aria-hidden="true" width="100%" height="14"><rect x="0%" y="3" height="8" width="7.8224%" fill="#4183ae"/><line x1="95%" x2="95%" y1="0" y2="14" stroke="currentColor"/></svg><span>0.0823×</span></dd><dt>benchmarks/test_json.py::test_dumps (fixture=github.json, library=xorjson)</dt><dd style="display:grid;grid-template-columns:minmax(0,1fr) minmax(4rem,10rem) 6ch;gap:.5em;align-items:center"><span style="overflow-wrap:anywhere">xorjson 4.0.0 761333797efb</span><svg aria-hidden="true" width="100%" height="14"><rect x="0%" y="3" height="8" width="8.3197%" fill="#4183ae"/><line x1="95%" x2="95%" y1="0" y2="14" stroke="currentColor"/></svg><span>0.0876×</span></dd><dt>benchmarks/test_json.py::test_dumps (fixture=twitter.json, library=orjson)</dt><dd style="display:grid;grid-template-columns:minmax(0,1fr) minmax(4rem,10rem) 6ch;gap:.5em;align-items:center"><span style="overflow-wrap:anywhere">xorjson 4.0.0 761333797efb</span><svg aria-hidden="true" width="100%" height="14"><rect x="0%" y="3" height="8" width="7.2288%" fill="#4183ae"/><line x1="95%" x2="95%" y1="0" y2="14" stroke="currentColor"/></svg><span>0.0761×</span></dd><dt>benchmarks/test_json.py::test_dumps (fixture=twitter.json, library=xorjson)</dt><dd style="display:grid;grid-template-columns:minmax(0,1fr) minmax(4rem,10rem) 6ch;gap:.5em;align-items:center"><span style="overflow-wrap:anywhere">xorjson 4.0.0 761333797efb</span><svg aria-hidden="true" width="100%" height="14"><rect x="0%" y="3" height="8" width="8.8425%" fill="#4183ae"/><line x1="95%" x2="95%" y1="0" y2="14" stroke="currentColor"/></svg><span>0.0931×</span></dd><dt>benchmarks/test_json.py::test_loads (fixture=canada.json, library=orjson)</dt><dd style="display:grid;grid-template-columns:minmax(0,1fr) minmax(4rem,10rem) 6ch;gap:.5em;align-items:center"><span style="overflow-wrap:anywhere">xorjson 4.0.0 761333797efb</span><svg aria-hidden="true" width="100%" height="14"><rect x="0%" y="3" height="8" width="43.831%" fill="#4183ae"/><line x1="95%" x2="95%" y1="0" y2="14" stroke="currentColor"/></svg><span>0.461×</span></dd><dt>benchmarks/test_json.py::test_loads (fixture=canada.json, library=xorjson)</dt><dd style="display:grid;grid-template-columns:minmax(0,1fr) minmax(4rem,10rem) 6ch;gap:.5em;align-items:center"><span style="overflow-wrap:anywhere">xorjson 4.0.0 761333797efb</span><svg aria-hidden="true" width="100%" height="14"><rect x="0%" y="3" height="8" width="45.659%" fill="#4183ae"/><line x1="95%" x2="95%" y1="0" y2="14" stroke="currentColor"/></svg><span>0.481×</span></dd><dt>benchmarks/test_json.py::test_loads (fixture=citm_catalog.json, library=orjson)</dt><dd style="display:grid;grid-template-columns:minmax(0,1fr) minmax(4rem,10rem) 6ch;gap:.5em;align-items:center"><span style="overflow-wrap:anywhere">xorjson 4.0.0 761333797efb</span><svg aria-hidden="true" width="100%" height="14"><rect x="0%" y="3" height="8" width="42.979%" fill="#4183ae"/><line x1="95%" x2="95%" y1="0" y2="14" stroke="currentColor"/></svg><span>0.452×</span></dd><dt>benchmarks/test_json.py::test_loads (fixture=citm_catalog.json, library=xorjson)</dt><dd style="display:grid;grid-template-columns:minmax(0,1fr) minmax(4rem,10rem) 6ch;gap:.5em;align-items:center"><span style="overflow-wrap:anywhere">xorjson 4.0.0 761333797efb</span><svg aria-hidden="true" width="100%" height="14"><rect x="0%" y="3" height="8" width="45.325%" fill="#4183ae"/><line x1="95%" x2="95%" y1="0" y2="14" stroke="currentColor"/></svg><span>0.477×</span></dd><dt>benchmarks/test_json.py::test_loads (fixture=github.json, library=orjson)</dt><dd style="display:grid;grid-template-columns:minmax(0,1fr) minmax(4rem,10rem) 6ch;gap:.5em;align-items:center"><span style="overflow-wrap:anywhere">xorjson 4.0.0 761333797efb</span><svg aria-hidden="true" width="100%" height="14"><rect x="0%" y="3" height="8" width="39.648%" fill="#4183ae"/><line x1="95%" x2="95%" y1="0" y2="14" stroke="currentColor"/></svg><span>0.417×</span></dd><dt>benchmarks/test_json.py::test_loads (fixture=github.json, library=xorjson)</dt><dd style="display:grid;grid-template-columns:minmax(0,1fr) minmax(4rem,10rem) 6ch;gap:.5em;align-items:center"><span style="overflow-wrap:anywhere">xorjson 4.0.0 761333797efb</span><svg aria-hidden="true" width="100%" height="14"><rect x="0%" y="3" height="8" width="41.808%" fill="#4183ae"/><line x1="95%" x2="95%" y1="0" y2="14" stroke="currentColor"/></svg><span>0.44×</span></dd><dt>benchmarks/test_json.py::test_loads (fixture=twitter.json, library=orjson)</dt><dd style="display:grid;grid-template-columns:minmax(0,1fr) minmax(4rem,10rem) 6ch;gap:.5em;align-items:center"><span style="overflow-wrap:anywhere">xorjson 4.0.0 761333797efb</span><svg aria-hidden="true" width="100%" height="14"><rect x="0%" y="3" height="8" width="35.76%" fill="#4183ae"/><line x1="95%" x2="95%" y1="0" y2="14" stroke="currentColor"/></svg><span>0.376×</span></dd><dt>benchmarks/test_json.py::test_loads (fixture=twitter.json, library=xorjson)</dt><dd style="display:grid;grid-template-columns:minmax(0,1fr) minmax(4rem,10rem) 6ch;gap:.5em;align-items:center"><span style="overflow-wrap:anywhere">xorjson 4.0.0 761333797efb</span><svg aria-hidden="true" width="100%" height="14"><rect x="0%" y="3" height="8" width="37.735%" fill="#4183ae"/><line x1="95%" x2="95%" y1="0" y2="14" stroke="currentColor"/></svg><span>0.397×</span></dd></dl></figure><table class="docutils align-default" id="id1">
-<caption><span class="caption-text">Run 8de392f8d5244fe5b91d0342052bbdf2 compared with library=json</span><a class="headerlink" href="#id1" title="Link to this table">¶</a></caption>
+<figure class="benched-ratio-chart"><figcaption>Contender / library=json (median). The vertical mark is 1×.</figcaption><dl><dt>benchmarks/test_json.py::test_dumps (fixture=canada.json, library=orjson)</dt><dd style="display:grid;grid-template-columns:minmax(0,1fr) minmax(4rem,10rem) 6ch;gap:.5em;align-items:center"><span style="overflow-wrap:anywhere">xorjson 4.1.0 ce75a4754356</span><svg aria-hidden="true" width="100%" height="14"><rect x="0%" y="3" height="8" width="6.2538%" fill="#4183ae"/><line x1="95%" x2="95%" y1="0" y2="14" stroke="currentColor"/></svg><span>0.0658×</span></dd><dt>benchmarks/test_json.py::test_dumps (fixture=canada.json, library=xorjson)</dt><dd style="display:grid;grid-template-columns:minmax(0,1fr) minmax(4rem,10rem) 6ch;gap:.5em;align-items:center"><span style="overflow-wrap:anywhere">xorjson 4.1.0 ce75a4754356</span><svg aria-hidden="true" width="100%" height="14"><rect x="0%" y="3" height="8" width="6.2875%" fill="#4183ae"/><line x1="95%" x2="95%" y1="0" y2="14" stroke="currentColor"/></svg><span>0.0662×</span></dd><dt>benchmarks/test_json.py::test_dumps (fixture=citm_catalog.json, library=orjson)</dt><dd style="display:grid;grid-template-columns:minmax(0,1fr) minmax(4rem,10rem) 6ch;gap:.5em;align-items:center"><span style="overflow-wrap:anywhere">xorjson 4.1.0 ce75a4754356</span><svg aria-hidden="true" width="100%" height="14"><rect x="0%" y="3" height="8" width="9.4914%" fill="#4183ae"/><line x1="95%" x2="95%" y1="0" y2="14" stroke="currentColor"/></svg><span>0.0999×</span></dd><dt>benchmarks/test_json.py::test_dumps (fixture=citm_catalog.json, library=xorjson)</dt><dd style="display:grid;grid-template-columns:minmax(0,1fr) minmax(4rem,10rem) 6ch;gap:.5em;align-items:center"><span style="overflow-wrap:anywhere">xorjson 4.1.0 ce75a4754356</span><svg aria-hidden="true" width="100%" height="14"><rect x="0%" y="3" height="8" width="10.698%" fill="#4183ae"/><line x1="95%" x2="95%" y1="0" y2="14" stroke="currentColor"/></svg><span>0.113×</span></dd><dt>benchmarks/test_json.py::test_dumps (fixture=github.json, library=orjson)</dt><dd style="display:grid;grid-template-columns:minmax(0,1fr) minmax(4rem,10rem) 6ch;gap:.5em;align-items:center"><span style="overflow-wrap:anywhere">xorjson 4.1.0 ce75a4754356</span><svg aria-hidden="true" width="100%" height="14"><rect x="0%" y="3" height="8" width="9.3699%" fill="#4183ae"/><line x1="95%" x2="95%" y1="0" y2="14" stroke="currentColor"/></svg><span>0.0986×</span></dd><dt>benchmarks/test_json.py::test_dumps (fixture=github.json, library=xorjson)</dt><dd style="display:grid;grid-template-columns:minmax(0,1fr) minmax(4rem,10rem) 6ch;gap:.5em;align-items:center"><span style="overflow-wrap:anywhere">xorjson 4.1.0 ce75a4754356</span><svg aria-hidden="true" width="100%" height="14"><rect x="0%" y="3" height="8" width="9.9581%" fill="#4183ae"/><line x1="95%" x2="95%" y1="0" y2="14" stroke="currentColor"/></svg><span>0.105×</span></dd><dt>benchmarks/test_json.py::test_dumps (fixture=twitter.json, library=orjson)</dt><dd style="display:grid;grid-template-columns:minmax(0,1fr) minmax(4rem,10rem) 6ch;gap:.5em;align-items:center"><span style="overflow-wrap:anywhere">xorjson 4.1.0 ce75a4754356</span><svg aria-hidden="true" width="100%" height="14"><rect x="0%" y="3" height="8" width="10.084%" fill="#4183ae"/><line x1="95%" x2="95%" y1="0" y2="14" stroke="currentColor"/></svg><span>0.106×</span></dd><dt>benchmarks/test_json.py::test_dumps (fixture=twitter.json, library=xorjson)</dt><dd style="display:grid;grid-template-columns:minmax(0,1fr) minmax(4rem,10rem) 6ch;gap:.5em;align-items:center"><span style="overflow-wrap:anywhere">xorjson 4.1.0 ce75a4754356</span><svg aria-hidden="true" width="100%" height="14"><rect x="0%" y="3" height="8" width="11.585%" fill="#4183ae"/><line x1="95%" x2="95%" y1="0" y2="14" stroke="currentColor"/></svg><span>0.122×</span></dd><dt>benchmarks/test_json.py::test_loads (fixture=canada.json, library=orjson)</dt><dd style="display:grid;grid-template-columns:minmax(0,1fr) minmax(4rem,10rem) 6ch;gap:.5em;align-items:center"><span style="overflow-wrap:anywhere">xorjson 4.1.0 ce75a4754356</span><svg aria-hidden="true" width="100%" height="14"><rect x="0%" y="3" height="8" width="49.202%" fill="#4183ae"/><line x1="95%" x2="95%" y1="0" y2="14" stroke="currentColor"/></svg><span>0.518×</span></dd><dt>benchmarks/test_json.py::test_loads (fixture=canada.json, library=xorjson)</dt><dd style="display:grid;grid-template-columns:minmax(0,1fr) minmax(4rem,10rem) 6ch;gap:.5em;align-items:center"><span style="overflow-wrap:anywhere">xorjson 4.1.0 ce75a4754356</span><svg aria-hidden="true" width="100%" height="14"><rect x="0%" y="3" height="8" width="49.117%" fill="#4183ae"/><line x1="95%" x2="95%" y1="0" y2="14" stroke="currentColor"/></svg><span>0.517×</span></dd><dt>benchmarks/test_json.py::test_loads (fixture=citm_catalog.json, library=orjson)</dt><dd style="display:grid;grid-template-columns:minmax(0,1fr) minmax(4rem,10rem) 6ch;gap:.5em;align-items:center"><span style="overflow-wrap:anywhere">xorjson 4.1.0 ce75a4754356</span><svg aria-hidden="true" width="100%" height="14"><rect x="0%" y="3" height="8" width="41.75%" fill="#4183ae"/><line x1="95%" x2="95%" y1="0" y2="14" stroke="currentColor"/></svg><span>0.439×</span></dd><dt>benchmarks/test_json.py::test_loads (fixture=citm_catalog.json, library=xorjson)</dt><dd style="display:grid;grid-template-columns:minmax(0,1fr) minmax(4rem,10rem) 6ch;gap:.5em;align-items:center"><span style="overflow-wrap:anywhere">xorjson 4.1.0 ce75a4754356</span><svg aria-hidden="true" width="100%" height="14"><rect x="0%" y="3" height="8" width="45.779%" fill="#4183ae"/><line x1="95%" x2="95%" y1="0" y2="14" stroke="currentColor"/></svg><span>0.482×</span></dd><dt>benchmarks/test_json.py::test_loads (fixture=github.json, library=orjson)</dt><dd style="display:grid;grid-template-columns:minmax(0,1fr) minmax(4rem,10rem) 6ch;gap:.5em;align-items:center"><span style="overflow-wrap:anywhere">xorjson 4.1.0 ce75a4754356</span><svg aria-hidden="true" width="100%" height="14"><rect x="0%" y="3" height="8" width="45.672%" fill="#4183ae"/><line x1="95%" x2="95%" y1="0" y2="14" stroke="currentColor"/></svg><span>0.481×</span></dd><dt>benchmarks/test_json.py::test_loads (fixture=github.json, library=xorjson)</dt><dd style="display:grid;grid-template-columns:minmax(0,1fr) minmax(4rem,10rem) 6ch;gap:.5em;align-items:center"><span style="overflow-wrap:anywhere">xorjson 4.1.0 ce75a4754356</span><svg aria-hidden="true" width="100%" height="14"><rect x="0%" y="3" height="8" width="51.735%" fill="#4183ae"/><line x1="95%" x2="95%" y1="0" y2="14" stroke="currentColor"/></svg><span>0.545×</span></dd><dt>benchmarks/test_json.py::test_loads (fixture=twitter.json, library=orjson)</dt><dd style="display:grid;grid-template-columns:minmax(0,1fr) minmax(4rem,10rem) 6ch;gap:.5em;align-items:center"><span style="overflow-wrap:anywhere">xorjson 4.1.0 ce75a4754356</span><svg aria-hidden="true" width="100%" height="14"><rect x="0%" y="3" height="8" width="36.176%" fill="#4183ae"/><line x1="95%" x2="95%" y1="0" y2="14" stroke="currentColor"/></svg><span>0.381×</span></dd><dt>benchmarks/test_json.py::test_loads (fixture=twitter.json, library=xorjson)</dt><dd style="display:grid;grid-template-columns:minmax(0,1fr) minmax(4rem,10rem) 6ch;gap:.5em;align-items:center"><span style="overflow-wrap:anywhere">xorjson 4.1.0 ce75a4754356</span><svg aria-hidden="true" width="100%" height="14"><rect x="0%" y="3" height="8" width="40.622%" fill="#4183ae"/><line x1="95%" x2="95%" y1="0" y2="14" stroke="currentColor"/></svg><span>0.428×</span></dd></dl></figure><table class="docutils align-default" id="id1">
+<caption><span class="caption-text">Run d60c660864f44ba58ed52ca5f41af9f7 compared with library=json</span><a class="headerlink" href="#id1" title="Link to this table">¶</a></caption>
 <thead>
 <tr class="row-odd"><th class="head"><p>Benchmark</p></th>
 <th class="head"><p>fixture</p></th>
@@ -188,118 +188,118 @@ means the library took less time than <code class="docutils literal notranslate"
 <tr class="row-even"><td><p>benchmarks/test_json.py::test_dumps</p></td>
 <td><p>canada.json</p></td>
 <td><p>orjson</p></td>
-<td><p>0.03984 seconds</p></td>
-<td><p>0.002177 seconds</p></td>
-<td><p>0.0546×</p></td>
+<td><p>0.05269 seconds</p></td>
+<td><p>0.003468 seconds</p></td>
+<td><p>0.0658×</p></td>
 </tr>
 <tr class="row-odd"><td><p>benchmarks/test_json.py::test_dumps</p></td>
 <td><p>canada.json</p></td>
 <td><p>xorjson</p></td>
-<td><p>0.03984 seconds</p></td>
-<td><p>0.002516 seconds</p></td>
-<td><p>0.0632×</p></td>
+<td><p>0.05269 seconds</p></td>
+<td><p>0.003487 seconds</p></td>
+<td><p>0.0662×</p></td>
 </tr>
 <tr class="row-even"><td><p>benchmarks/test_json.py::test_dumps</p></td>
 <td><p>citm_catalog.json</p></td>
 <td><p>orjson</p></td>
-<td><p>0.004706 seconds</p></td>
-<td><p>0.0004294 seconds</p></td>
-<td><p>0.0912×</p></td>
+<td><p>0.006124 seconds</p></td>
+<td><p>0.0006118 seconds</p></td>
+<td><p>0.0999×</p></td>
 </tr>
 <tr class="row-odd"><td><p>benchmarks/test_json.py::test_dumps</p></td>
 <td><p>citm_catalog.json</p></td>
 <td><p>xorjson</p></td>
-<td><p>0.004706 seconds</p></td>
-<td><p>0.0004901 seconds</p></td>
-<td><p>0.104×</p></td>
+<td><p>0.006124 seconds</p></td>
+<td><p>0.0006896 seconds</p></td>
+<td><p>0.113×</p></td>
 </tr>
 <tr class="row-even"><td><p>benchmarks/test_json.py::test_dumps</p></td>
 <td><p>github.json</p></td>
 <td><p>orjson</p></td>
-<td><p>0.0002032 seconds</p></td>
-<td><p>1.673e-05 seconds</p></td>
-<td><p>0.0823×</p></td>
+<td><p>0.0002636 seconds</p></td>
+<td><p>2.6e-05 seconds</p></td>
+<td><p>0.0986×</p></td>
 </tr>
 <tr class="row-odd"><td><p>benchmarks/test_json.py::test_dumps</p></td>
 <td><p>github.json</p></td>
 <td><p>xorjson</p></td>
-<td><p>0.0002032 seconds</p></td>
-<td><p>1.78e-05 seconds</p></td>
-<td><p>0.0876×</p></td>
+<td><p>0.0002636 seconds</p></td>
+<td><p>2.763e-05 seconds</p></td>
+<td><p>0.105×</p></td>
 </tr>
 <tr class="row-even"><td><p>benchmarks/test_json.py::test_dumps</p></td>
 <td><p>twitter.json</p></td>
 <td><p>orjson</p></td>
-<td><p>0.002066 seconds</p></td>
-<td><p>0.0001572 seconds</p></td>
-<td><p>0.0761×</p></td>
+<td><p>0.002688 seconds</p></td>
+<td><p>0.0002853 seconds</p></td>
+<td><p>0.106×</p></td>
 </tr>
 <tr class="row-odd"><td><p>benchmarks/test_json.py::test_dumps</p></td>
 <td><p>twitter.json</p></td>
 <td><p>xorjson</p></td>
-<td><p>0.002066 seconds</p></td>
-<td><p>0.0001923 seconds</p></td>
-<td><p>0.0931×</p></td>
+<td><p>0.002688 seconds</p></td>
+<td><p>0.0003278 seconds</p></td>
+<td><p>0.122×</p></td>
 </tr>
 <tr class="row-even"><td><p>benchmarks/test_json.py::test_loads</p></td>
 <td><p>canada.json</p></td>
 <td><p>orjson</p></td>
-<td><p>0.0357 seconds</p></td>
-<td><p>0.01647 seconds</p></td>
-<td><p>0.461×</p></td>
+<td><p>0.04465 seconds</p></td>
+<td><p>0.02313 seconds</p></td>
+<td><p>0.518×</p></td>
 </tr>
 <tr class="row-odd"><td><p>benchmarks/test_json.py::test_loads</p></td>
 <td><p>canada.json</p></td>
 <td><p>xorjson</p></td>
-<td><p>0.0357 seconds</p></td>
-<td><p>0.01716 seconds</p></td>
+<td><p>0.04465 seconds</p></td>
+<td><p>0.02309 seconds</p></td>
+<td><p>0.517×</p></td>
+</tr>
+<tr class="row-even"><td><p>benchmarks/test_json.py::test_loads</p></td>
+<td><p>citm_catalog.json</p></td>
+<td><p>orjson</p></td>
+<td><p>0.008911 seconds</p></td>
+<td><p>0.003916 seconds</p></td>
+<td><p>0.439×</p></td>
+</tr>
+<tr class="row-odd"><td><p>benchmarks/test_json.py::test_loads</p></td>
+<td><p>citm_catalog.json</p></td>
+<td><p>xorjson</p></td>
+<td><p>0.008911 seconds</p></td>
+<td><p>0.004294 seconds</p></td>
+<td><p>0.482×</p></td>
+</tr>
+<tr class="row-even"><td><p>benchmarks/test_json.py::test_loads</p></td>
+<td><p>github.json</p></td>
+<td><p>orjson</p></td>
+<td><p>0.0001775 seconds</p></td>
+<td><p>8.532e-05 seconds</p></td>
 <td><p>0.481×</p></td>
 </tr>
-<tr class="row-even"><td><p>benchmarks/test_json.py::test_loads</p></td>
-<td><p>citm_catalog.json</p></td>
-<td><p>orjson</p></td>
-<td><p>0.006428 seconds</p></td>
-<td><p>0.002908 seconds</p></td>
-<td><p>0.452×</p></td>
-</tr>
-<tr class="row-odd"><td><p>benchmarks/test_json.py::test_loads</p></td>
-<td><p>citm_catalog.json</p></td>
-<td><p>xorjson</p></td>
-<td><p>0.006428 seconds</p></td>
-<td><p>0.003067 seconds</p></td>
-<td><p>0.477×</p></td>
-</tr>
-<tr class="row-even"><td><p>benchmarks/test_json.py::test_loads</p></td>
-<td><p>github.json</p></td>
-<td><p>orjson</p></td>
-<td><p>0.0001464 seconds</p></td>
-<td><p>6.109e-05 seconds</p></td>
-<td><p>0.417×</p></td>
-</tr>
 <tr class="row-odd"><td><p>benchmarks/test_json.py::test_loads</p></td>
 <td><p>github.json</p></td>
 <td><p>xorjson</p></td>
-<td><p>0.0001464 seconds</p></td>
-<td><p>6.442e-05 seconds</p></td>
-<td><p>0.44×</p></td>
+<td><p>0.0001775 seconds</p></td>
+<td><p>9.665e-05 seconds</p></td>
+<td><p>0.545×</p></td>
 </tr>
 <tr class="row-even"><td><p>benchmarks/test_json.py::test_loads</p></td>
 <td><p>twitter.json</p></td>
 <td><p>orjson</p></td>
-<td><p>0.002487 seconds</p></td>
-<td><p>0.000936 seconds</p></td>
-<td><p>0.376×</p></td>
+<td><p>0.003411 seconds</p></td>
+<td><p>0.001299 seconds</p></td>
+<td><p>0.381×</p></td>
 </tr>
 <tr class="row-odd"><td><p>benchmarks/test_json.py::test_loads</p></td>
 <td><p>twitter.json</p></td>
 <td><p>xorjson</p></td>
-<td><p>0.002487 seconds</p></td>
-<td><p>0.0009877 seconds</p></td>
-<td><p>0.397×</p></td>
+<td><p>0.003411 seconds</p></td>
+<td><p>0.001459 seconds</p></td>
+<td><p>0.428×</p></td>
 </tr>
 </tbody>
 </table>
-<p>Suite revision: 761333797efb23ba9a33bdd82b664c821844cc48 (dirty working tree)</p>
+<p>Suite revision: ce75a4754356790f7e99e004207e01c48e6d0157 (dirty working tree)</p>
 <p>Shared CI runners are noisy, so treat small differences between xorjson and
 <code class="docutils literal notranslate"><span class="pre">orjson</span></code> as measurement error.</p>
 </section>
