@@ -417,6 +417,61 @@ impl BytesWriter {
         }
     }
 
+    /// Writes `value` as a quoted JSON string that contains only ASCII, as
+    /// `json.dumps(ensure_ascii=True)` does: DEL and every non-ASCII character are
+    /// written as `\uXXXX`, using a surrogate pair above U+FFFF.
+    #[inline(never)]
+    pub fn write_ascii_escaped_str(&mut self, value: &str) -> Result<(), SerializeError> {
+        let bytes = value.as_bytes();
+        if !bytes.chunks(256).any(|block| {
+            // Check every byte in this block so the compiler can vectorize the scan.
+            block
+                .iter()
+                .copied()
+                .fold(false, |found, byte| found | (byte >= 0x7f))
+        }) {
+            return self.write_escaped_str(value);
+        }
+        // Every UTF-8 byte becomes at most 6 output bytes: a 4-byte character becomes
+        // a 12-byte surrogate pair. An escape table entry is copied as 8 bytes.
+        self.reserve(
+            bytes
+                .len()
+                .saturating_mul(6)
+                .saturating_add(MINIMUM_RESERVE),
+        )?;
+        unsafe {
+            let start = self.buffer_ptr();
+            let mut dst = start;
+            dst.write(b'"');
+            dst = dst.add(1);
+            for ch in value.chars() {
+                let code = ch as u32;
+                if code < 0x7f {
+                    let byte = code as u8;
+                    if byte < 0x20 || byte == b'"' || byte == b'\\' {
+                        let escape = super::str::escape::QUOTE_TAB[byte as usize];
+                        core::ptr::copy_nonoverlapping(escape.as_ptr(), dst, 8);
+                        dst = dst.add(escape[7] as usize);
+                    } else {
+                        dst.write(byte);
+                        dst = dst.add(1);
+                    }
+                } else if code <= 0xffff {
+                    dst = write_unicode_escape(dst, code);
+                } else {
+                    let offset = code - 0x1_0000;
+                    dst = write_unicode_escape(dst, 0xd800 | (offset >> 10));
+                    dst = write_unicode_escape(dst, 0xdc00 | (offset & 0x3ff));
+                }
+            }
+            dst.write(b'"');
+            dst = dst.add(1);
+            self.len += dst.offset_from_unsigned(start);
+        }
+        Ok(())
+    }
+
     #[inline]
     pub fn reserve_minimum(&mut self) -> Result<(), SerializeError> {
         self.reserve(MINIMUM_RESERVE)
@@ -514,6 +569,12 @@ pub(crate) trait WriteFormatter {
     fn map_close(writer: &mut BytesWriter) -> Result<(), SerializeError>;
 
     fn item_separator(writer: &mut BytesWriter) -> Result<(), SerializeError>;
+
+    /// Writes `value` as a quoted, escaped JSON string.
+    #[inline(always)]
+    fn write_str(writer: &mut BytesWriter, value: &str) -> Result<(), SerializeError> {
+        writer.write_escaped_str(value)
+    }
 
     /// Bytes a container of `num_items` items needs, including its own
     /// delimiters, separators and indentation.
@@ -664,5 +725,67 @@ impl WriteFormatter for IndentFormatter {
         writer.put_slice(b",\n");
         writer.put_indent();
         Ok(())
+    }
+}
+
+/// Writes `\uXXXX` with lowercase hex digits, as the standard library does.
+#[inline(always)]
+unsafe fn write_unicode_escape(dst: *mut u8, code: u32) -> *mut u8 {
+    const HEX: &[u8; 16] = b"0123456789abcdef";
+    debug_assert!(code <= 0xffff);
+    unsafe {
+        let escape = [
+            b'\\',
+            b'u',
+            HEX[(code >> 12) as usize & 0xf],
+            HEX[(code >> 8) as usize & 0xf],
+            HEX[(code >> 4) as usize & 0xf],
+            HEX[code as usize & 0xf],
+        ];
+        core::ptr::copy_nonoverlapping(escape.as_ptr(), dst, 6);
+        dst.add(6)
+    }
+}
+
+/// Formats as `F` does, but writes strings with `write_ascii_escaped_str`.
+#[derive(Clone)]
+pub(crate) struct Ascii<F>(pub F);
+
+impl<F: WriteFormatter> WriteFormatter for Ascii<F> {
+    const ITEM_INDENT: usize = F::ITEM_INDENT;
+
+    #[inline]
+    fn array_open(writer: &mut BytesWriter) -> Result<(), SerializeError> {
+        F::array_open(writer)
+    }
+
+    #[inline]
+    fn array_close(writer: &mut BytesWriter) -> Result<(), SerializeError> {
+        F::array_close(writer)
+    }
+
+    #[inline]
+    fn map_open(writer: &mut BytesWriter) -> Result<(), SerializeError> {
+        F::map_open(writer)
+    }
+
+    #[inline]
+    fn map_key_value_separator(writer: &mut BytesWriter) -> Result<(), SerializeError> {
+        F::map_key_value_separator(writer)
+    }
+
+    #[inline]
+    fn map_close(writer: &mut BytesWriter) -> Result<(), SerializeError> {
+        F::map_close(writer)
+    }
+
+    #[inline]
+    fn item_separator(writer: &mut BytesWriter) -> Result<(), SerializeError> {
+        F::item_separator(writer)
+    }
+
+    #[inline(always)]
+    fn write_str(writer: &mut BytesWriter, value: &str) -> Result<(), SerializeError> {
+        writer.write_ascii_escaped_str(value)
     }
 }

@@ -13,12 +13,12 @@ mod uuid;
 pub(crate) mod writer;
 
 use crate::ffi::PyObject;
-use crate::opt::{INDENT_2, Opt};
+use crate::opt::{ENSURE_ASCII, INDENT_2, Opt};
 use core::ptr::NonNull;
 pub(crate) use error::SerializeError;
 use state::SerializerState;
 pub(crate) use writer::{
-    CompactFormatter, ContainerSerializer, IndentFormatter, set_str_formatter_fn,
+    Ascii, CompactFormatter, ContainerSerializer, IndentFormatter, set_str_formatter_fn,
 };
 
 pub(crate) fn serialize(
@@ -27,9 +27,17 @@ pub(crate) fn serialize(
     opts: Opt,
 ) -> Result<NonNull<PyObject>, SerializeError> {
     let state = SerializerState::new(opts);
-    if opt_disabled!(opts, INDENT_2) {
-        ContainerSerializer::new(CompactFormatter, state, default)?.write(ptr)
-    } else {
-        ContainerSerializer::new(IndentFormatter, state, default)?.write(ptr)
+    match (
+        opt_enabled!(opts, INDENT_2),
+        opt_enabled!(opts, ENSURE_ASCII),
+    ) {
+        (false, false) => ContainerSerializer::new(CompactFormatter, state, default)?.write(ptr),
+        (true, false) => ContainerSerializer::new(IndentFormatter, state, default)?.write(ptr),
+        (false, true) => {
+            ContainerSerializer::new(Ascii(CompactFormatter), state, default)?.write(ptr)
+        }
+        (true, true) => {
+            ContainerSerializer::new(Ascii(IndentFormatter), state, default)?.write(ptr)
+        }
     }
 }

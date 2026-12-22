@@ -117,7 +117,7 @@ where
 
     #[inline(always)]
     fn serialize_pair(&mut self, key: &str, value: *mut PyObject) -> Result<(), SerializeError> {
-        self.writer.write_escaped_str(key)?;
+        F::write_str(&mut self.writer, key)?;
         F::map_key_value_separator(&mut self.writer)?;
         self.serialize(value)
     }
@@ -389,7 +389,7 @@ where
                     } else {
                         repeating = true;
                     }
-                    self.writer.write_escaped_str(uni)?;
+                    F::write_str(&mut self.writer, uni)?;
                 }
             }
             F::map_key_value_separator(&mut self.writer)?;
@@ -530,7 +530,7 @@ where
         {
             match ob.as_str() {
                 Some(uni) => {
-                    self.writer.write_escaped_str(uni)?;
+                    F::write_str(&mut self.writer, uni)?;
                     Ok(())
                 }
                 None => {
@@ -547,7 +547,7 @@ where
         {
             match ob.as_str() {
                 Some(uni) => {
-                    self.writer.write_escaped_str(uni)?;
+                    F::write_str(&mut self.writer, uni)?;
                     Ok(())
                 }
                 None => {
