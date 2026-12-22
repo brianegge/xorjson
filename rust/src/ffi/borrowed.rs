@@ -34,3 +34,35 @@ impl BorrowedPyRef {
         self.ptr.as_ptr()
     }
 }
+
+/// A strong reference that is released when dropped.
+///
+/// On free-threaded builds, another thread can remove an object from a container and
+/// free it while it is serialized. Holding one of these keeps the object alive.
+#[cfg(Py_GIL_DISABLED)]
+#[repr(transparent)]
+pub(crate) struct OwnedPyRef {
+    ptr: core::ptr::NonNull<pyo3_ffi::PyObject>,
+}
+
+#[cfg(Py_GIL_DISABLED)]
+impl OwnedPyRef {
+    #[inline]
+    pub fn from_ptr(ptr: *mut pyo3_ffi::PyObject) -> Self {
+        debug_assert!(!ptr.is_null());
+        unsafe {
+            pyo3_ffi::Py_INCREF(ptr);
+        }
+        Self { ptr: nonnull!(ptr) }
+    }
+}
+
+#[cfg(Py_GIL_DISABLED)]
+impl Drop for OwnedPyRef {
+    #[inline]
+    fn drop(&mut self) {
+        unsafe {
+            pyo3_ffi::Py_DECREF(self.ptr.as_ptr());
+        }
+    }
+}

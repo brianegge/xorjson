@@ -29,9 +29,23 @@ impl PyListIterator {
 impl Iterator for PyListIterator {
     type Item = BorrowedPyRef;
 
+    #[cfg(not(Py_GIL_DISABLED))]
     #[inline]
     fn next(&mut self) -> Option<Self::Item> {
         if self.idx == self.len() {
+            return None;
+        }
+        let value = self.ob.get(self.idx);
+        self.idx += 1;
+        Some(BorrowedPyRef::from_ptr(value))
+    }
+
+    /// The list must be locked. Other threads can still resize it while the lock is
+    /// suspended, so the size is read again at each step and `len()` is only a hint.
+    #[cfg(Py_GIL_DISABLED)]
+    #[inline]
+    fn next(&mut self) -> Option<Self::Item> {
+        if self.idx >= self.ob.len() {
             return None;
         }
         let value = self.ob.get(self.idx);
@@ -52,5 +66,5 @@ impl ExactSizeIterator for PyListIterator {
 
 impl core::iter::FusedIterator for PyListIterator {}
 
-#[cfg(feature = "trusted_len")]
+#[cfg(all(feature = "trusted_len", not(Py_GIL_DISABLED)))]
 unsafe impl core::iter::TrustedLen for PyListIterator {}
