@@ -25,6 +25,23 @@ macro_rules! cold_path {
     };
 }
 
+/// On free-threaded builds, holds a reference to a container and locks it until the end
+/// of the enclosing block, so that it can be iterated while other threads use it. It
+/// expands to nothing with the GIL.
+#[cfg(Py_GIL_DISABLED)]
+macro_rules! lock_object {
+    ($ptr:expr) => {
+        let _owner = crate::ffi::OwnedPyRef::from_ptr($ptr);
+        let mut critical_section = crate::ffi::CriticalSection::new();
+        let _guard = critical_section.begin($ptr);
+    };
+}
+
+#[cfg(not(Py_GIL_DISABLED))]
+macro_rules! lock_object {
+    ($ptr:expr) => {};
+}
+
 macro_rules! nonnull {
     ($exp:expr) => {
         unsafe { core::ptr::NonNull::new_unchecked($exp) }

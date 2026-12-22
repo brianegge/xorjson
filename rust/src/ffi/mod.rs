@@ -6,6 +6,8 @@ mod borrowed;
 mod buffer;
 mod bytes;
 pub(crate) mod compat;
+#[cfg(Py_GIL_DISABLED)]
+mod critical_section;
 mod fragment;
 mod iterator;
 mod numpy;
@@ -37,6 +39,9 @@ pub(crate) use numpy::{
 };
 
 pub(crate) use compat::*;
+
+#[cfg(Py_GIL_DISABLED)]
+pub(crate) use {borrowed::OwnedPyRef, critical_section::CriticalSection};
 
 #[allow(unused_imports)]
 pub(crate) use {

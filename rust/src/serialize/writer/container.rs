@@ -24,6 +24,8 @@ use crate::opt::{
 };
 use core::ptr::NonNull;
 
+#[cfg(Py_GIL_DISABLED)]
+use crate::ffi::OwnedPyRef;
 use crate::ffi::{
     BorrowedPyRef, Py_DECREF, Py_REFCNT, PyBoolRef, PyDateRef, PyDateTimeRef, PyDictIterator,
     PyDictRef, PyErr_Clear, PyFloatRef, PyFragmentRef, PyIntRef, PyListIterator, PyListRef,
@@ -149,6 +151,7 @@ where
             self.writer.put_slice(b"[]");
             Ok(())
         } else {
+            lock_object!(ob.as_ptr());
             let mut array_iter = PyListIterator::from_list(ob).fuse();
             self.serialize_array_inner(&mut array_iter)
         }
@@ -164,7 +167,13 @@ where
         F::reserve_array(&mut self.writer, array_iter.len(), PER_ITEM_RESERVE)?;
         F::array_open(&mut self.writer)?;
 
+        #[cfg(not(Py_GIL_DISABLED))]
         self.serialize(array_iter.next().unwrap().as_ptr())?;
+        // On free-threaded builds another thread may have emptied the list.
+        #[cfg(Py_GIL_DISABLED)]
+        if let Some(first) = array_iter.next() {
+            self.serialize(first.as_ptr())?;
+        }
 
         for each in array_iter {
             F::item_separator(&mut self.writer)?;
@@ -187,6 +196,7 @@ where
             self.writer.put_slice(b"{}");
             Ok(())
         } else {
+            lock_object!(dict.as_ptr());
             self.recursion += 1;
             let ret = match self.dict_opt {
                 DictOption::Generic => self.serialize_dict_generic(dict),
@@ -254,7 +264,16 @@ where
 
         let map_iter = PyDictIterator::from_dict(dict).fuse();
         let mut items: Vec<(String, *mut PyObject)> = Vec::with_capacity(map_iter.len());
+        // The values are serialized after iteration, and converting a key can run Python
+        // code, so free-threaded builds hold references to both.
+        #[cfg(Py_GIL_DISABLED)]
+        let mut owners: Vec<(OwnedPyRef, OwnedPyRef)> = Vec::with_capacity(map_iter.len());
         for (key, value) in map_iter {
+            #[cfg(Py_GIL_DISABLED)]
+            owners.push((
+                OwnedPyRef::from_ptr(key.as_ptr()),
+                OwnedPyRef::from_ptr(value.as_ptr()),
+            ));
             if let Ok(ob) = PyStrRef::from_ptr(key.as_ptr()) {
                 match ob.as_str() {
                     Some(uni) => {
@@ -293,7 +312,16 @@ where
     fn serialize_dict_sorted(&mut self, dict: PyDictRef) -> Result<(), SerializeError> {
         let map_iter = PyDictIterator::from_dict(dict).fuse();
         let mut items: Vec<(&str, *mut PyObject)> = Vec::with_capacity(map_iter.len());
+        // The keys and values are used after iteration, so free-threaded builds hold
+        // references to them.
+        #[cfg(Py_GIL_DISABLED)]
+        let mut owners: Vec<(OwnedPyRef, OwnedPyRef)> = Vec::with_capacity(map_iter.len());
         for (key, value) in map_iter {
+            #[cfg(Py_GIL_DISABLED)]
+            owners.push((
+                OwnedPyRef::from_ptr(key.as_ptr()),
+                OwnedPyRef::from_ptr(value.as_ptr()),
+            ));
             // key
             match PyStrRef::from_ptr(key.as_ptr())
                 .map_err(|_| {
@@ -362,11 +390,14 @@ where
             return Ok(());
         }
 
+        lock_object!(dict.as_ptr());
         let map_iter = PyDictIterator::from_dict(dict).fuse();
         F::reserve_map(&mut self.writer, map_iter.len(), PER_ITEM_RESERVE)?;
         F::map_open(&mut self.writer)?;
         let mut repeating = false;
         for (key, value) in map_iter {
+            #[cfg(Py_GIL_DISABLED)]
+            let _key_owner = OwnedPyRef::from_ptr(key.as_ptr());
             // key
             match PyStrRef::from_ptr(key.as_ptr())
                 .map_err(|_| {
@@ -412,6 +443,7 @@ where
             Py_DECREF(fields.as_ptr());
         }
 
+        lock_object!(fields.as_ptr());
         let map_iter = PyDictIterator::from_dict(fields).fuse();
         if map_iter.len() == 0 {
             cold_path!();
@@ -423,6 +455,11 @@ where
 
         let mut repeating = false;
         for (attr, field) in map_iter {
+            #[cfg(Py_GIL_DISABLED)]
+            let _owners = (
+                OwnedPyRef::from_ptr(attr.as_ptr()),
+                OwnedPyRef::from_ptr(field.as_ptr()),
+            );
             let field_type = unsafe { PyObject_GetAttr(field.as_ptr(), FIELD_TYPE_STR) };
             unsafe {
                 Py_DECREF(field_type);
@@ -527,6 +564,10 @@ where
 
     #[inline(always)]
     fn serialize_str(&mut self, ob: PyStrRef) -> Result<(), SerializeError> {
+        // Building a str's UTF-8 form can block, which lets other threads change the
+        // container holding it.
+        #[cfg(Py_GIL_DISABLED)]
+        let _owner = (!ob.has_cached_utf8()).then(|| OwnedPyRef::from_ptr(ob.as_ptr()));
         {
             match ob.as_str() {
                 Some(uni) => {
@@ -580,6 +621,10 @@ where
 
     #[inline(never)]
     fn serialize_datetime(&mut self, ob: PyDateTimeRef) -> Result<(), SerializeError> {
+        // tzinfo methods can run Python code, which lets other threads change the
+        // container holding the datetime.
+        #[cfg(Py_GIL_DISABLED)]
+        let _owner = OwnedPyRef::from_ptr(ob.as_ptr());
         if self.state.is_enabled(PASSTHROUGH_DATETIME) {
             cold_path!();
             self.serialize_unknown(ob.as_ptr())
@@ -684,6 +729,10 @@ where
     #[cold]
     #[inline(never)]
     pub fn serialize_unlikely(&mut self, ptr: *mut PyObject) -> Result<(), SerializeError> {
+        // These types can run Python code or contain other objects, either of which lets
+        // other threads change the container holding this one.
+        #[cfg(Py_GIL_DISABLED)]
+        let _owner = OwnedPyRef::from_ptr(ptr);
         match pyobject_to_obtype_unlikely(PyTypeRef::from_pyobject(ptr), self.state.opts()) {
             ObType::List => self.serialize_list(unsafe { PyListRef::from_ptr_unchecked(ptr) })?,
             ObType::Dict => self.serialize_map(unsafe { PyDictRef::from_ptr_unchecked(ptr) })?,

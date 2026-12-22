@@ -227,6 +227,25 @@ impl PyStrRef {
     pub fn as_str(&self) -> Option<&'static str> {
         to_str_via_ffi(self.as_ptr())
     }
+
+    /// Whether `as_str()` reads the UTF-8 form without calling CPython. When it calls
+    /// CPython, a free-threaded build may lock the str and block.
+    #[inline(always)]
+    #[cfg(all(feature = "inline_str", Py_GIL_DISABLED))]
+    pub fn has_cached_utf8(&self) -> bool {
+        unsafe {
+            let op = self.as_ptr();
+            let state = (*op.cast::<PyASCIIObject>()).state & STATE_COMPACT_ASCII;
+            state == STATE_COMPACT_ASCII
+                || (state != 0 && (*op.cast::<PyCompactUnicodeObject>()).utf8_length != 0)
+        }
+    }
+
+    #[inline(always)]
+    #[cfg(all(not(feature = "inline_str"), Py_GIL_DISABLED))]
+    pub fn has_cached_utf8(&self) -> bool {
+        false
+    }
 }
 
 #[repr(transparent)]
