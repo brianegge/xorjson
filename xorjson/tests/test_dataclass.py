@@ -214,6 +214,22 @@ xorjson.dumps(item)
         """
         assert xorjson.dumps(EmptyDataclass()) == b"{}"
 
+    def test_dataclass_empty_attribute_name(self):
+        @dataclass
+        class Record:
+            x: int = 1
+
+        value = Record()
+        setattr(value, "", 2)
+        assert xorjson.dumps(value) == b'{"x":1,"":2}'
+
+        vars(value)["_private"] = 3
+        assert xorjson.dumps(value) == b'{"x":1,"":2}'
+
+        only_empty = EmptyDataclass()
+        setattr(only_empty, "", 2)
+        assert xorjson.dumps(only_empty) == b'{"":2}'
+
     def test_dataclass_empty_slots(self):
         """
         dumps() no attributes slots

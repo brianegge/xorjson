@@ -146,7 +146,7 @@ def test_large_string_at_vector_boundaries(tail_size):
     assert xorjson.dumps(value, option=options) == expected
 
 
-@pytest.mark.parametrize("offset", [0, 127, 128, 255, 256, (1 << 20) + 2])
+@pytest.mark.parametrize("offset", [0, 1, 15, 16, 17, 127, 128, 255, 256, 1 << 19, (1 << 20) + 2])
 @pytest.mark.parametrize(
     "insert",
     ['"' * 320, "\\" * 320, "\x00" * 64, "☃"],
@@ -173,4 +173,11 @@ def test_large_string_with_expanding_escape_suffix(suffix):
     text = "a" * ((1 << 20) - 32) + suffix
     value = {"media": text, "next": [1, 2]}
     expected = json.dumps(value, separators=(",", ":")).encode()
+    assert xorjson.dumps(value) == expected
+
+
+def test_large_string_with_escapes_across_chunks():
+    text = "a" * (1 << 19) + '"' + "é" * (1 << 16) + "\\" + "a" * (1 << 19)
+    value = {"media": text, "next": [1, 2]}
+    expected = json.dumps(value, ensure_ascii=False, separators=(",", ":")).encode()
     assert xorjson.dumps(value) == expected
