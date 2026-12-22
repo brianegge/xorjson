@@ -1,6 +1,6 @@
 [package]
 name = "xorjson"
-version = "4.0.0"
+version = "4.1.0"
 authors = ["timkpaine <t.paine154@gmail.com>"]
 description = "Fast, correct Python JSON library supporting dataclasses, datetimes, and numpy"
 repository = "https://github.com/tkp-forks/xorjson"
