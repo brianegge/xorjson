@@ -13,7 +13,7 @@ try:
 except ImportError:
     pd = None  # type: ignore
 
-from .util import needs_data, read_fixture_bytes
+from .util import IS_FREETHREADING, needs_data, read_fixture_bytes
 
 
 def test_fragment_type_stays_alive_after_exports_removed():
@@ -38,6 +38,28 @@ else:
 """
     result = subprocess.run([sys.executable, "-c", script], capture_output=True, check=False)
     assert result.returncode == 0, result.stderr
+
+
+# Reference counts are read outside assert statements: pytest's assertion
+# rewriting holds extra references to the operands on CPython < 3.14.
+def test_fragment_releases_contents():
+    contents = bytes(bytearray(b"123"))
+    refs = sys.getrefcount(contents)
+    fragment = xorjson.Fragment(contents)
+    held = sys.getrefcount(contents)
+    del fragment
+    released = sys.getrefcount(contents)
+    assert (held, released) == (refs + 1, refs)
+
+
+@pytest.mark.skipif(IS_FREETHREADING, reason="free-threaded builds count type references per thread")
+def test_fragment_holds_its_type():
+    refs = sys.getrefcount(xorjson.Fragment)
+    fragment = xorjson.Fragment(b"1")
+    held = sys.getrefcount(xorjson.Fragment)
+    del fragment
+    released = sys.getrefcount(xorjson.Fragment)
+    assert (held, released) == (refs + 1, refs)
 
 
 class TestFragment:
