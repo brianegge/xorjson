@@ -34,7 +34,8 @@ Users with `dict` objects using non-`str` keys should specify
 `indent` is replaced by `option=xorjson.OPT_INDENT_2` and other levels of
 indentation are not supported.
 
-`ensure_ascii` is not supported, and UTF-8 characters cannot be escaped to ASCII.
+`ensure_ascii=True` is replaced by `option=xorjson.OPT_ENSURE_ASCII`. Without
+it, strings are written as UTF-8, as with `ensure_ascii=False`.
 
 ## From orjson version 2
 

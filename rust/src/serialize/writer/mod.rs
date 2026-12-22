@@ -11,7 +11,9 @@ mod smallfixedbuffer;
 mod str;
 mod uuid;
 
-pub(crate) use byteswriter::{BytesWriter, CompactFormatter, IndentFormatter, WriteFormatter};
+pub(crate) use byteswriter::{
+    Ascii, BytesWriter, CompactFormatter, IndentFormatter, WriteFormatter,
+};
 pub(crate) use container::ContainerSerializer;
 pub(crate) use format_str::{format_escaped_str, set_str_formatter_fn};
 pub(crate) use half::f16_to_f32;

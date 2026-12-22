@@ -171,7 +171,7 @@ class TestApi:
         dumps() option out of range high
         """
         with pytest.raises(xorjson.JSONEncodeError):
-            xorjson.dumps(True, option=1 << 12)
+            xorjson.dumps(True, option=1 << 13)
 
     def test_opts_multiple(self):
         """
