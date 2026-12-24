@@ -129,21 +129,16 @@ where
                         // datetime.timedelta(seconds=37800) -> +10:30
                         buf.put_u8(b'+');
                     }
-                    let offset_minute = offset_second / 60;
-                    let offset_hour = offset_minute / 60;
-                    write_double_digit!(buf, offset_hour.cast_unsigned());
-                    buf.put_u8(b':');
-                    let mut offset_minute_print = offset_minute % 60;
                     // https://tools.ietf.org/html/rfc3339#section-5.8
                     // "exactly 19 minutes and 32.13 seconds ahead of UTC"
                     // "closest representable UTC offset"
                     //  "+20:00"
-                    let offset_excess_second =
-                        offset_second - (offset_minute_print * 60 + offset_hour * 3600);
-                    if offset_excess_second >= 30 {
-                        offset_minute_print += 1;
-                    }
-                    write_double_digit!(buf, offset_minute_print.cast_unsigned());
+                    // Round before splitting, so that 59 minutes and 30 seconds carry into
+                    // the hour. RFC 3339 has no hour 24, so 23:59 is the largest offset.
+                    let offset_minute = ((offset_second + 30) / 60).min(23 * 60 + 59);
+                    write_double_digit!(buf, (offset_minute / 60).cast_unsigned());
+                    buf.put_u8(b':');
+                    write_double_digit!(buf, (offset_minute % 60).cast_unsigned());
                 }
             }
             None => {
